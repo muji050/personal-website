@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mujibur Rohman — Personal Website</title>
+  <meta name="description" content="Website pribadi: profil, link, project, dan kontak." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a href="#home" class="logo">MJB<span>.</span></a>
+    <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#links">Link</a>
+      <a href="#projects">Project</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" aria-label="Ganti tema">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">👋 Halo, saya</p>
+        <h1>Mujibur Rohman</h1>
+        <p class="role">Freelancer &amp; Trader</p>
+        <p class="bio">
+          Nama saya Mujibur Rohman. Saya seorang IT freelancer dan seorang trader yang masih belajar.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">Lihat Project</a>
+          <a href="#contact" class="btn btn-ghost">Hubungi Saya</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="avatar"><img src="foto-mjb-ai.jpeg" alt="Foto Mujibur Rohman" /></div>
+      </div>
+    </section>
+
+    <!-- LINKS -->
+    <section id="links" class="section">
+      <h2 class="section-title"><span>01</span> Link</h2>
+      <div class="links-grid">
+        <a class="link-card" href="https://github.com/muji050" target="_blank" rel="noopener">
+          <span class="link-icon">⌨</span>
+          <span><strong>GitHub</strong><small>@muji050</small></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link-card" href="https://instagram.com/nasisaksi" target="_blank" rel="noopener">
+          <span class="link-icon">◎</span>
+          <span><strong>Instagram</strong><small>@nasisaksi</small></span>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="link-card" href="mailto:burrohman@gmail.com">
+          <span class="link-icon">✉</span>
+          <span><strong>Email</strong><small>burrohman@gmail.com</small></span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2 class="section-title"><span>02</span> Project</h2>
+      <div class="filters">
+        <button class="filter active" data-filter="all">Semua</button>
+        <button class="filter" data-filter="web">Web</button>
+        <button class="filter" data-filter="design">Design</button>
+        <button class="filter" data-filter="other">Lainnya</button>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card" data-category="web">
+          <div class="project-thumb" style="--hue: 250">🛒</div>
+          <div class="project-body">
+            <h3>Toko Online</h3>
+            <p>E-commerce sederhana dengan keranjang belanja dan checkout.</p>
+            <ul class="tags"><li>React</li><li>Node.js</li></ul>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener">Demo ↗</a>
+              <a href="#" target="_blank" rel="noopener">Kode ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" data-category="design">
+          <div class="project-thumb" style="--hue: 20">🎨</div>
+          <div class="project-body">
+            <h3>Redesign Aplikasi Kopi</h3>
+            <p>Studi kasus UI/UX untuk aplikasi pemesanan kopi.</p>
+            <ul class="tags"><li>Figma</li><li>UX Research</li></ul>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener">Case Study ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" data-category="web">
+          <div class="project-thumb" style="--hue: 160">📊</div>
+          <div class="project-body">
+            <h3>Dashboard Keuangan</h3>
+            <p>Catat pemasukan &amp; pengeluaran dengan grafik bulanan.</p>
+            <ul class="tags"><li>Vue</li><li>Chart.js</li></ul>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener">Demo ↗</a>
+              <a href="#" target="_blank" rel="noopener">Kode ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" data-category="other">
+          <div class="project-thumb" style="--hue: 330">🤖</div>
+          <div class="project-body">
+            <h3>Bot Telegram</h3>
+            <p>Bot pengingat jadwal harian dengan notifikasi otomatis.</p>
+            <ul class="tags"><li>Python</li><li>API</li></ul>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener">Kode ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2 class="section-title"><span>03</span> Contact</h2>
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <p>Punya ide, tawaran kerja sama, atau sekadar ingin menyapa? Kirim pesan lewat form ini — saya akan membalas secepatnya.</p>
+          <p class="contact-email">✉ <a href="mailto:burrohman@gmail.com">burrohman@gmail.com</a></p>
+        </div>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Nama</label>
+            <input id="name" name="name" type="text" placeholder="Nama kamu" required />
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="kamu@email.com" required />
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="subject">Subjek</label>
+            <input id="subject" name="subject" type="text" placeholder="Tentang apa?" />
+          </div>
+          <div class="field">
+            <label for="message">Pesan</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tulis pesanmu di sini..." required></textarea>
+            <small class="error"></small>
+          </div>
+          <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Mujibur Rohman. Dibuat dengan ☕ dan HTML.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
