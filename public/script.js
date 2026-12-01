@@ -1,8 +1,7 @@
 // ============ KONFIGURASI ============
-// Agar form benar-benar mengirim email ke kamu, daftar gratis di https://formspree.io,
-// buat form baru, lalu tempel endpoint-nya di sini (contoh: "https://formspree.io/f/abcdwxyz").
-// Kalau dibiarkan kosong, form akan membuka aplikasi email pengunjung (mailto).
-const FORM_ENDPOINT = "";
+// Form dikirim ke server Node.js (server.js). Kalau server tidak ada
+// (misalnya website dibuka sebagai file statis), form membuka aplikasi email (mailto).
+const API_URL = "/api/contact";
 const MY_EMAIL = "burrohman@gmail.com";
 // ====================================
 
@@ -112,30 +111,43 @@ form.addEventListener("submit", async e => {
   const data = Object.fromEntries(new FormData(form));
   const btn = form.querySelector("button[type=submit]");
 
-  if (!FORM_ENDPOINT) {
+  const openMailto = () => {
     const subject = encodeURIComponent(data.subject || `Pesan dari ${data.name}`);
     const body = encodeURIComponent(`${data.message}\n\n— ${data.name} (${data.email})`);
     window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
     statusEl.textContent = "Membuka aplikasi email kamu...";
     statusEl.classList.add("success");
-    return;
-  }
+  };
 
   btn.disabled = true;
   btn.textContent = "Mengirim...";
   try {
-    const res = await fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(data),
-    });
-    if (!res.ok) throw new Error();
-    form.reset();
-    statusEl.textContent = "Terima kasih! Pesanmu sudah terkirim. ✅";
-    statusEl.classList.add("success");
-  } catch {
-    statusEl.textContent = "Gagal mengirim. Coba lagi atau email saya langsung.";
-    statusEl.classList.add("fail");
+    let res;
+    try {
+      res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+    } catch {
+      return openMailto(); // tidak ada server sama sekali
+    }
+    // Hosting statis (tanpa Node.js) biasanya membalas 404/405
+    if (res.status === 404 || res.status === 405) return openMailto();
+
+    const result = await res.json().catch(() => ({}));
+    if (res.ok && result.ok) {
+      form.reset();
+      statusEl.textContent = "Terima kasih! Pesanmu sudah terkirim. ✅";
+      statusEl.classList.add("success");
+    } else if (result.errors) {
+      for (const [field, msg] of Object.entries(result.errors)) {
+        if (form.elements[field]) setError(form.elements[field], msg);
+      }
+    } else {
+      statusEl.textContent = result.error || "Gagal mengirim. Coba lagi atau email saya langsung.";
+      statusEl.classList.add("fail");
+    }
   } finally {
     btn.disabled = false;
     btn.textContent = "Kirim Pesan";

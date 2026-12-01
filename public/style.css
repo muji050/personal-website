@@ -198,6 +198,7 @@ a { color: inherit; }
 .field.invalid input, .field.invalid textarea { border-color: #e53935; }
 .error { color: #e53935; font-size: .82rem; min-height: 1em; display: block; margin-top: .25rem; }
 .contact-form .btn { width: 100%; }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form-status { margin-top: 1rem; text-align: center; font-weight: 500; }
 .form-status.success { color: #2e9d5b; }
 .form-status.fail { color: #e53935; }

@@ -154,6 +154,8 @@
             <textarea id="message" name="message" rows="5" placeholder="Tulis pesanmu di sini..." required></textarea>
             <small class="error"></small>
           </div>
+          <!-- Honeypot anti-spam: disembunyikan dari manusia, biasanya diisi bot -->
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" class="btn btn-primary">Kirim Pesan</button>
           <p class="form-status" role="status"></p>
         </form>
